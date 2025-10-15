@@ -1,0 +1,150 @@
+:root {
+  --bg: #f5f4f2; /* warm off-white */
+  --card: #ffffff; /* card background */
+  --accent: #6b4f4f; /* muted maroon */
+  --muted: #7a7775; /* muted gray */
+  --input-border: #d6d3d1;
+  --focus: #bfa29a; /* soft warm focus */
+  --shadow: rgba(33, 33, 33, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: "Georgia", "Times New Roman", Times, serif;
+  background: linear-gradient(180deg, var(--bg), #efeeec);
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Form card */
+form#userform {
+  width: 100%;
+  max-width: 540px;
+  background: var(--card);
+  border: 1px solid var(--input-border);
+  padding: 28px 34px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+h1 {
+  margin: 0 0 18px 0;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  font-size: 28px;
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 14px 0 6px 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+  width: 100%;
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background: transparent;
+  font-size: 15px;
+  color: #222;
+  transition: box-shadow 0.14s ease, border-color 0.14s ease,
+    transform 0.06s ease;
+}
+
+input::placeholder {
+  color: #b3afa9;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 4px rgba(191, 162, 154, 0.12);
+}
+
+/* subtle grouping for fields */
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field-row > * {
+  flex: 1;
+}
+
+/* Button */
+button {
+  margin-top: 18px;
+  width: 100%;
+  background: linear-gradient(180deg, var(--accent), #4e3838);
+  color: #fff;
+  border: 0;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(106, 80, 80, 0.18);
+  transition: transform 0.08s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+button:active {
+  transform: translateY(0);
+  opacity: 0.96;
+}
+
+/* helper text / small screens */
+@media (max-width: 520px) {
+  body {
+    padding: 28px 12px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  form#userform {
+    padding: 20px;
+  }
+  label {
+    margin-top: 10px;
+  }
+}
+
+/* accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* small visual polish for inputs when invalid (if used later) */
+input:invalid {
+  border-color: #c76b6b;
+  box-shadow: 0 0 0 3px rgba(199, 107, 107, 0.08);
+}
+
+/* page-level centering helper for the heading above the form */
+body > h1 {
+  display: none;
+}
